@@ -4,19 +4,9 @@
 #include <vector>
 #include "students.hpp"
 
-class students
-{
-    protected:
-    static int count;
-    int cnum;
-    char* name;
-    int course;
-    int group;
-    const int numGrade;
-    public:
-    students() = delete;
+int students::count = 0;
     //конструктор с параметрами
-    students(char* newName, int course, int group, int numGrade) : 
+    students::students(const char* newName, int course, int group, int numGrade) : 
     name(nullptr), course(course), group(group), numGrade(numGrade)
     {
         count++;
@@ -24,9 +14,10 @@ class students
         int length = strlen(newName);
         name = new char[length + 1];
         strcpy(name, newName);
+        
     }
      //конструктор копирования
-    students(const students& St1)  : 
+    students::students(const students& St1)  : 
     name(nullptr), course(St1.course), group(St1.group), numGrade(St1.numGrade)
     {
         count++;
@@ -35,68 +26,65 @@ class students
         name = new char[length + 1];
         strcpy(name, St1.name);
     }
-    virtual ~students()
+    students::~students()
     {
         delete[] name;
     }
     
     //геттеры и сеттеры
-    const char* getName()
+    const char* students::getName() const
     {
         return name;
     }
-    void setName(char* valueName)
+    void students::setName(const char* valueName)
     {
         delete[] name;
         int length = strlen(valueName);
         name = new char[length + 1];
         strcpy(name, valueName);
     }
-    int getCourse()
+    int students::getCourse() const
     {
         return course;
     }
-    void setCourse(int valueCourse)
+    void students::setCourse(int valueCourse)
     {
         course = valueCourse;
     }
-    int getGroup()
+    int students::getGroup() const
     {
         return group;
     }
-    void setGroup(int valueGroup)
+    void students::setGroup(int valueGroup)
     {
         group = valueGroup;
     }
-    int getNumGrade()
+    int students::getNumGrade() const
     {
         return numGrade;
     }
-    int getCnum()
+    int students::getCnum() const
     {
         return cnum;
     }
     //метод вывода в поток
-    virtual void print() const
+    void students::print(std::ostream &out) const
     {
-        std::cout << "Number: " << cnum << "\nName: " << name << "\nCourse: " << course << "\nGroup: " <<
-        group << "\nStudent's ID number: " << numGrade << std::endl; 
+        out << "Number: " << cnum << "\nName: " << name << "\nCourse: " << course << "\nGroup: " <<
+        group << "\nStudent's ID number: " << numGrade << '\n'; 
     }
-    virtual double GPA()
+    double students::GPA()
     {
         return 0;
     }
-};
-int students::count = 0;
-
-class studentsFirstTerm : public students
+std::ostream& operator<< (std::ostream &out, const students &St1)
 {
-    protected:
-    int gradesFirstArr[4];
-    public:
-    studentsFirstTerm() = delete;
+    St1.print(out);
+    return out;
+}
+
     //конструктор с параметрами
-    studentsFirstTerm(char* name, int course, int group, int numGrade, int a, int b, int c, int d) 
+    studentsFirstTerm::studentsFirstTerm(const char* name, int course, int group, int numGrade, int a, int b, int c, int d) 
     : students(name, course, group, numGrade)
     {
         gradesFirstArr[0] = a;
@@ -105,7 +93,7 @@ class studentsFirstTerm : public students
         gradesFirstArr[3] = d;
     }
     //конструктор копирования
-    studentsFirstTerm(const studentsFirstTerm& St1)  : students(St1)
+    studentsFirstTerm::studentsFirstTerm(const studentsFirstTerm& St1)  : students(St1)
     {
         for (int i = 0; i < std::size(gradesFirstArr); i++)
         {
@@ -113,7 +101,7 @@ class studentsFirstTerm : public students
         }
     }
     //методы для доступа к оценке
-    int getGrTerm1(int n)
+    int studentsFirstTerm::getGrTerm1(int n) const
     {
         if (n <= 4 && n > 0)
         {
@@ -123,7 +111,7 @@ class studentsFirstTerm : public students
             return gradesFirstArr[0];
         }
     }
-    void setGr1Term(int n, int valueGr)
+    void studentsFirstTerm::setGr1Term(int n, int valueGr)
     {
         if (n <= 4 && n > 0)
         {
@@ -134,17 +122,18 @@ class studentsFirstTerm : public students
         }
     }
     //вывод в поток
-    void print() const override
+    void studentsFirstTerm::print(std::ostream &out) const 
     {
-        students::print();
-        std::cout << "First term grades: ";
+        students::print(out);
+        out << "First term grades: ";
         for(int n = 0; n < std::size(gradesFirstArr); n++)
         {
-            std::cout << gradesFirstArr[n] << " ";
+            out << gradesFirstArr[n] << " ";
         }
+        out << '\n';
     }
     //средний балл после 1 сессии
-    double GPA() override
+    double studentsFirstTerm::GPA()
     {
         int n = 0;
         int sumGrades{0};
@@ -154,16 +143,15 @@ class studentsFirstTerm : public students
         }
         return sumGrades / static_cast<double>(std::size(gradesFirstArr));
     }
-};
-
-class studentsSecondTerm : public studentsFirstTerm
+std::ostream& operator<< (std::ostream &out, const studentsFirstTerm &St1)
 {
-    private:
-    int gradesSecondArr[5];
-    public:
-    studentsSecondTerm() = delete;
+    St1.print(out);    
+    return out;
+}
+
+
 //конструктор с параметрами
-    studentsSecondTerm(char* name, int course, int group, int numGrade, int a, int b, int c, int d, int aa, int bb, int cc, int dd, int ee): 
+    studentsSecondTerm::studentsSecondTerm(const char* name, int course, int group, int numGrade, int a, int b, int c, int d, int aa, int bb, int cc, int dd, int ee): 
     studentsFirstTerm(name, course, group, numGrade, a, b, c, d)
     {
         gradesSecondArr[0] = aa;
@@ -173,7 +161,7 @@ class studentsSecondTerm : public studentsFirstTerm
         gradesSecondArr[4] = ee;
     }
     //конструктор копирования
-    studentsSecondTerm(const studentsSecondTerm& St1)  : studentsFirstTerm(St1)
+    studentsSecondTerm::studentsSecondTerm(const studentsSecondTerm& St1)  : studentsFirstTerm(St1)
     {
         for (int i = 0; i < std::size(gradesSecondArr); i++)
         {
@@ -181,7 +169,7 @@ class studentsSecondTerm : public studentsFirstTerm
         }
     }
     //методы для доступа к оценке
-    int getGr2Term(int n)
+    int studentsSecondTerm::getGr2Term(int n) const
     {
         if (n <= 5 && n > 0)
         {
@@ -191,7 +179,7 @@ class studentsSecondTerm : public studentsFirstTerm
             return gradesSecondArr[0];
         }
     }
-    void setGr2Term(int n, int valueGr)
+    void studentsSecondTerm::setGr2Term(int n, int valueGr)
     {
         if (n <= 5 && n > 0)
         {
@@ -202,17 +190,18 @@ class studentsSecondTerm : public studentsFirstTerm
         }
     }
     //вывод в поток
-    void print() const override
+    void studentsSecondTerm::print(std::ostream &out) const
     {
-        studentsFirstTerm::print();
-        std::cout << "Second term grades: ";
+        studentsFirstTerm::print(out);
+        out << "second term grades: ";
         for(int n = 0; n < std::size(gradesSecondArr); n++)
         {
-            std::cout << gradesSecondArr[n] << " ";
+            out << gradesSecondArr[n] << " ";
         }
+        out << '\n';
     }
     //средний балл за учебный год
-    double GPA() override
+    double studentsSecondTerm::GPA()
     {
         int n = 0;
         int sumGrades1{0}, sumGrades2{0};
@@ -227,7 +216,11 @@ class studentsSecondTerm : public studentsFirstTerm
         }
         return (sumGrades1 + sumGrades2) / (static_cast<double>(std::size(gradesFirstArr)) + static_cast<double>(std::size(gradesSecondArr)));
     }
-};
+std::ostream& operator<< (std::ostream &out, const studentsSecondTerm &St1)
+{
+    St1.print(out);
+    return out;
+}
 
 //средний балл по группе за 1 сессию
     double Group1GPA(int groupNum, std::vector<students*>& studentsArr)
@@ -236,12 +229,15 @@ class studentsSecondTerm : public studentsFirstTerm
         int count = 0;
         for (int i = 0; i < studentsArr.size(); i++)
         {
-            if (studentsFirstTerm* ptr = dynamic_cast<studentsFirstTerm*>(studentsArr[i]))
+            if ( dynamic_cast<studentsSecondTerm*>(studentsArr[i])== nullptr)
             {
-                if (ptr -> getGroup() == groupNum)
+                if (studentsFirstTerm* ptr = dynamic_cast<studentsFirstTerm*>(studentsArr[i]))
                 {
-                    avg += ptr -> GPA();
-                    count++;
+                    if (ptr -> getGroup() == groupNum)
+                    {
+                        avg += ptr -> GPA();
+                        count++;
+                    }
                 }
             }
         }
