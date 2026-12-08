@@ -10,15 +10,15 @@ class Calc
     std::string expr;
     double res;
     // вспомогательные методы
-    bool isNumber();
-    bool idOperator();
-    bool isBracket();
-    void OperatorPriority();
+    bool isNumber(char c);
+    bool isOperator(char c);
+    bool isBracket(char c);
+    int OperatorPriority(char c);
     double OneCount();
     public:
     Calc()
     {};
-    Calc(std::string& str)
+    Calc(const std::string& str)
     {
         expr = str;
         res = 0; 
