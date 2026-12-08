@@ -33,6 +33,9 @@ bool ifCapAlright();
 void arrCopy(const stack<T>& arrCpy);
 void capacityChange();
 bool doesIndexExist(int& index);
+bool isEmpty ();
+int getSize();
+T getElement();
 };
 
 template<typename T>    //пишется при каждом определении метода вне класса
@@ -103,9 +106,12 @@ stack<T>& stack<T>::operator<< (const T& right)
 template<typename T>
 stack<T>& stack<T>::operator>> (T& left)
 {
-    T element = arrPtr[size-1];
-    left = element;
-    size--;
+    if (isEmpty() == false) 
+    {
+        T element = arrPtr[size-1];
+        left = element;
+        size--;
+    }
     return *this;
 }
 template<typename T>
@@ -157,5 +163,33 @@ T& stack<T>::operator[] (int index)
 {
     doesIndexExist(index);
     return arrPtr[index];
+}
+
+template<typename T>
+bool stack<T>:: isEmpty()
+{
+    if (size == 0)
+    {
+        return true;
+    }
+    else 
+    {
+        return false;
+    }
+}
+
+template<typename T>
+int stack<T>::getSize()
+{
+    return size;
+}
+
+template<typename T>
+T stack<T>::getElement()
+{
+    if(isEmpty())
+        return T();
+    else
+        return arrPtr[size-1];
 }
 #endif
