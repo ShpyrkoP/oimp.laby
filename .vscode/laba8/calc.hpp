@@ -14,7 +14,8 @@ class Calc
     bool isOperator(char c);
     bool isBracket(char c);
     int OperatorPriority(char c);
-    double OneCount();
+    double OneCount(double left, double right, char c);
+    void getToPlace(stack<double>& numbers, stack<char>& operators);
     public:
     Calc()
     {};

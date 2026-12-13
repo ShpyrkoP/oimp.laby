@@ -44,9 +44,29 @@ int Calc::OperatorPriority(char c)
     } else 
     { return 0; }
 }
-double Calc::OneCount()
+double Calc::OneCount(double left, double right, char c)
 {
-
+    if (c == '/' && right == 0 )
+    {
+        std::cout << "You can't divide by 0!!!";
+    };
+    switch(c)
+    {
+        case '+':
+        return left + right;
+        break;
+        case '-':
+        return left - right;
+        break;
+        case '*':
+        return left * right;
+        break;
+        case '/':
+        return left / right;
+        break;
+        default:
+        std::cout << "This operation doesn't exist!!!";
+    }
 }
 void Calc::getExpr()
 {
@@ -55,6 +75,15 @@ void Calc::getExpr()
 }
 bool Calc::isExprCorrect()
 {
+}
+void Calc::getToPlace(stack<double>& numbers, stack<char>& operators)
+{
+    double left, right;
+    char op;
+    numbers >> right >> left;
+    operators >> op;
+    double result = OneCount(left, right, op);
+    numbers << result;
 }
 void Calc::countRes()
 {
@@ -65,20 +94,44 @@ void Calc::countRes()
         if (isNumber(expr[i]) == true)
         {
             double num = expr[i] - '0';
-            while (i < expr.length() && isNumber(expr[i]) != false)
+            while (i + 1 < expr.length() && isNumber(expr[i + 1]) != false)
             {
                 i++;
-                double num = num*10 + expr[i] - '0';
+                num = num*10 + expr[i] - '0';
             }
             numbers << num;
-        } else if (isBracket(expr[i]) == true || isOperator(expr[i]) == true)
+        } else if (isBracket(expr[i]))
         {
+            if (operators.isEmpty() != true && expr[i] == '(')
+            {
+                operators << expr[i]; 
+            } else {
+                while (operators.getElement() != '(')
+                {
+                    getToPlace(numbers, operators);
+                }
+                char br;
+                operators >> br;
+            }
+        } else if (isOperator(expr[i]) == true)
+        {
+            while (operators.isEmpty() != true && OperatorPriority(operators.getElement()) >= OperatorPriority(expr[i]))
+            {
+                getToPlace(numbers, operators);
+            }
             operators << expr[i];
         } else 
         {
             std::cout << "Check the input."; 
         }
     }
+    while (operators.isEmpty() != true)
+        {
+            getToPlace(numbers, operators);
+        }
+        res = numbers.getElement();
 }
 double Calc::displayRes()
-{}
+{
+    return res;
+}
