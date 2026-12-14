@@ -5,6 +5,9 @@
 #include "calc.hpp"
 #include "tests.hpp"
 
+//флажок всех успешно пройденных тестов
+bool allTestsArePassed = true;
+
 //тесты для стека
 
 void ifCapAlright_IsTrue_WhenSizeIsLessThanCapacity()
@@ -16,6 +19,7 @@ void ifCapAlright_IsTrue_WhenSizeIsLessThanCapacity()
     if(res != true)
     {
         std::cout << "FAILED TEST: ifCapAlright_IsTrue_WhenSizeIsLessThanCapacity, size > capacity\n";
+        allTestsArePassed = false;
     }
 }
 void ifCapAlright_IsFalse_WhenSizeIsEqualToCapacity()
@@ -27,63 +31,255 @@ void ifCapAlright_IsFalse_WhenSizeIsEqualToCapacity()
     if(res != false)
     {
         std::cout << "FAILED TEST: ifCapAlright_IsFalse_WhenSizeIsEqualToCapacity, size == capacity\n";
+        allTestsArePassed = false;
     }
 }
 void arrCopy_WorksRight_WhenItCopiesArgumentIntoNewOperand()
 {
-    int size = 1;
-    int capacity = defCapacity;
-    stack<int> st1(size, capacity);
+    stack<int> st1;
     st1 << 10 << 20 << 30;
     stack<int> st2;
     st2.arrCopy(st1);
     if (st1.getSize() != st2.getSize() || st1.getCapacity() != st2.getCapacity())
     {
         std::cout << "FAILED TEST: arrCopy_WorksRight_WhenItCopiesArgumentIntoNewOperand, sizes st2 != st1\n";
+        allTestsArePassed = false;
     }
     if (st2.getElement() != 30)
     {
         std::cout << "FAILED TEST: arrCopy_WorksRight_WhenItCopiesArgumentIntoNewOperand, soderzhimoye st2 != st1\n";
+        allTestsArePassed = false;
     }
 }
 void capacityChange_WorksRight_WhenItIncreasesCapacityBy1point5()
 {
     int oldCap = defCapacity;
-    int size = 20;
+    int size = 0;
     stack<int> st1(size, oldCap);
     st1.capacityChange();
     if (st1.getCapacity() != (oldCap*3)/2)
     {
         std::cout << "FAILED TEST: capacityChange_WorksRight_WhenItIncreasesCapacityBy1point5, capacity != oldCap*3/2\n";
+        allTestsArePassed = false;
     }
 }
 void capacityChange_WorksRight_WhenCapacityIncreasedBy1point5TurnsMaximumAndBecomesMaximum()
 {
     int oldCap = maxCapacity*2/3;
-    int size = 20;
+    int size = 0;
     stack<int> st1(size, oldCap);
     st1.capacityChange();
     if (st1.getCapacity() != maxCapacity)
     {
         std::cout << "FAILED TEST: capacityChange_WorksRight_WhenCapacityIncreasedBy1point5TurnsMaximumAndBecomesMaximum, oldCap != MaxCapacity\n";
+        allTestsArePassed = false;
     }
 }
-/*stack<T>& operator<< (const T& right);
-stack<T>& operator>> (T& left);     //переменная не константа, т.к она принимает значения
-stack<T>& operator= (const stack<T>& right);   //присваивание одного стека другому
-bool operator< (const stack<T>& right);
-bool operator> (const stack<T>& right);
-bool operator== (const stack<T>& right);
-T& operator[] (int index);
-void capacityChange();
-bool doesIndexExist(int& index);
-bool isEmpty ();
-int getSize();
-T getElement();
+void doesIndexExist_IsTrue_WhenIndexIsLessThanSize()
+{
+    int size = 10;
+    int capacity = defCapacity;
+    stack<int> st1(size, capacity);
+    int index = 9;
+    bool res = st1.doesIndexExist(index);
+    if (res != true)
+    {
+        std::cout << "FAILED TEST: doesIndexExist_IsTrue_WhenIndexIsLessThanSize, index > size\n";
+        allTestsArePassed = false;
+    }
+}
+void doesIndexExist_IsFalse_WhenIndexIsEqualToSize()
+{
+    int size = 10;
+    int capacity = defCapacity;
+    stack<int> st1(size, capacity);
+    int index = 10;
+    bool res = st1.doesIndexExist(index);
+    if (res != false)
+    {
+        std::cout << "FAILED TEST: doesIndexExist_IsFalse_WhenIndexIsEqualToSize, index == size\n";
+        allTestsArePassed = false;
+    }
+}
+void isEmpty_IsTrue_WhenSizeEquals0()
+{
+    int size = 0;
+    int capacity = defCapacity;
+    stack<int> st1(size, capacity);
+    bool res = st1.isEmpty();
+    if (res != true)
+    {
+        std::cout << "FAILED TEST: isEmpty_IsTrue_WhenSizeEquals0, index != 0\n";
+        allTestsArePassed = false;
+    }
+}
+void getSize_ReturnsSize_WhenItsANumber()
+{
+    int size = 10;
+    int capacity = defCapacity;
+    stack<int> st1(size, capacity);
+    int res = st1.getSize();
+    if (res != size)
+    {
+        std::cout << "FAILED TEST: getSize_ReturnsSize_WhenItsANumber, res != size\n";
+        allTestsArePassed = false;
+    }
+}
+void getElement_ReturnsTheLastElement_WhenItsCalled()
+{
+    stack<int> st1;
+    st1 << 10 << 20 << 30;
+    int res = st1.getElement();
+    if (res != 30)
+    {
+        std::cout << "FAILED TEST: getElement_ReturnsTheLastElement_WhenItsCalled, res != theLastElement\n";
+        allTestsArePassed = false;
+    }
+}
+void stack_CreatesDefaultStack_WhenItsCalled()
+{
+    stack<int> st1;
+    int size = st1.getSize();
+    int capacity = st1.getCapacity();
+    bool el = st1.isEmpty();
+    if (size != 0 || capacity != defCapacity || el != true)
+    {
+        std::cout << "FAILED TEST: stack_CreatesDefaultStack_WhenItsCalled, constructor stack() is issued\n";
+        allTestsArePassed = false;
+    }
+}
+void stackNotDef_CreatesStackWithParameters_WhenItsCalled()
+{
+    int size = 1;
+    int capacity = 5;
+    stack<int> st1(size, capacity);
+    int s = st1.getSize();
+    int c = st1.getCapacity();
+    bool el = st1.isEmpty();
+    if (s != size || c != capacity || el != true)
+    {
+        std::cout << "FAILED TEST: stackNotDef_CreatesStackWithParameters_WhenItsCalled, constructor stack(size, capacity) is issued\n";
+        allTestsArePassed = false;
+    }
+}
+void operatorInput_Works_WhenElementsArePutIntoStack()
+{
+    stack<int> st1;
+    st1 << 10 << 20 << 30;
+    int a, b, c;
+    st1 >> c >> b >> a;
+    if (a != 10 || b != 20 || c != 30)
+     {
+        std::cout << "FAILED TEST: operatorInput_Works_WhenElementsArePutIntoStack, operator << is invalid\n";
+        allTestsArePassed = false;
+    }
+}
+void operatorOutput_Works_WhenElementsArePutOutOfStack()
+{
+    stack<int> st1;
+    st1 << 10 << 20 << 30;
+    int a, b, c;
+    st1 >> c >> b >> a;
+    if (a != 10 || b != 20 || c != 30)
+    {
+        std::cout << "FAILED TEST: operatorOutput_Works_WhenElementsArePutOutOfStack, operator >> is invalid\n";
+        allTestsArePassed = false;
+    }
+}
+void operatorAssign_Works_WhenStacksOfOneTypeAreAssigned()
+{
+    stack<int> st1;
+    st1 << 10 << 20 << 30;
+    stack<int> st2;
+    st2 = st1;
+    if (st2.getSize() != st1.getSize() || st2.getCapacity() != st1.getCapacity() || st2.getElement() != st1.getElement())
+    {
+        std::cout << "FAILED TEST: operatorAssign_Works_WhenStacksOfOneTypeAreAssigned, operator = is invalid\n";
+        allTestsArePassed = false;
+    }
+}
+void operatorLess_IsTrue_WhenLeftStackIsLessThanRight()
+{
+    int size1 = 10;
+    int size2 = 11;
+    int capacity = defCapacity;
+    stack<int> st1(size1, capacity);
+    stack<int> st2(size2, capacity);
+    bool res = (st1 < st2);
+    if (res != true)
+     {
+        std::cout << "FAILED TEST: operatorLess_IsTrue_WhenLeftStackIsLessThanRight, operator < is invalid\n";
+        allTestsArePassed = false;
+    }
+}
+void operatorBigger_IsTrue_WhenLeftStackIsBiggerThanRight()
+{
+    int size1 = 11;
+    int size2 = 10;
+    int capacity = defCapacity;
+    stack<int> st1(size1, capacity);
+    stack<int> st2(size2, capacity);
+    bool res = (st1 > st2);
+    if (res != true)
+    {
+        std::cout << "FAILED TEST: operatorBigger_IsTrue_WhenLeftStackIsBiggerThanRight, operator > is invalid\n";
+        allTestsArePassed = false;
+    }
+}
+void operatorEqual_IsTrue_WhenLeftStackIsEqualToRight()
+{
+    int size1 = 10;
+    int size2 = 10;
+    int capacity = defCapacity;
+    stack<int> st1(size1, capacity);
+    stack<int> st2(size2, capacity);
+    bool res = (st1 == st2);
+    if (res != true)
+    {
+        std::cout << "FAILED TEST: operatorEqual_IsTrue_WhenLeftStackIsEqualToRight, operator == is invalid\n";
+        allTestsArePassed = false;
+    }
+}
+void operatorSquareBrackets_ReturnsIndexsElement_WhenItsCalled()
+{
+    stack<int> st1;
+    st1 << 10 << 20 << 30;
+    if (st1[0] != 10 && st1[1] != 20 && st1[2] != 30)
+    {
+        std::cout << "FAILED TEST: operatorSquareBrackets_ReturnsIndexsElement_WhenItsCalled, operator [] is invalid\n";
+        allTestsArePassed = false;
+    }
+}
 
+//тесты калькулятора
 
-
-void getExpr();
-bool isExprCorrect();
-void countRes();
-double displayRes();*/
+void calcDefault_Works_WhenItsCalled()
+{
+    Calc c1;
+    if (c1.isExprCorrect() == true || c1.displayRes() != 0.0)
+    {
+        std::cout << "FAILED TEST: calcDefault_Works_WhenItsCalled, default constructor is invalid\n";
+        allTestsArePassed = false;
+    }
+}
+void calcWithArgs_Works_WhenItsCalled()
+{
+    Calc c1("(2+1)/3");
+    if (c1.isExprCorrect() == false || c1.displayRes() == 0.0)
+    {
+        std::cout << "FAILED TEST: calcDefault_Works_WhenItsCalled, default constructor is invalid\n";
+        allTestsArePassed = false;
+    }
+}
+void getExpr_AsksForExpression_WhenItsCalled()
+{
+    Calc c1("(2+1)/3");
+    if (c1.isExprCorrect() == true || c1.displayRes() == 0.0)
+    {
+        std::cout << "FAILED TEST: calcDefault_Works_WhenItsCalled, default constructor is invalid\n";
+        allTestsArePassed = false;
+    }
+}
+void isExprCorrect_IsTrue_WhenTheInputExpressionIsCorrect();
+void countRes_CountsTheExpression_WhenItsCalled();
+void displayRes_ReturnsResult_WhenItsCalled();
