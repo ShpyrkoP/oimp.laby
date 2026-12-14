@@ -66,8 +66,10 @@ double Calc::OneCount(double left, double right, char c)
         return left / right;
         break;
         default:
-        std::cout << "This operation doesn't exist!!!";
-        return 0;
+        {
+            std::cout << "This operation doesn't exist!!!";
+            return 0;
+        }
     }
 }
 void Calc::getToPlace(stack<double>& numbers, stack<char>& operators)
@@ -120,7 +122,8 @@ bool Calc::isSymbolCorrect()
     //проверка на символы
     for (int i = 0; i < expr.length(); ++i)
     {
-        if (isNumber(expr[i]) == false && isOperator(expr[i]) == false && isBracket(expr[i]) == false && expr[i] != ' ')
+        if (isNumber(expr[i]) == false && isOperator(expr[i]) == false && 
+            isBracket(expr[i]) == false && expr[i] != ' ')
         {
             std::cout << "Chceck the input symbols\n";
             return false;
@@ -129,19 +132,26 @@ bool Calc::isSymbolCorrect()
     return true;
 }
 bool Calc::isOperatorsAmountCorrect()
-{
+{ 
     for (int i = 0; i < expr.length(); ++i)
     {
+        //долго не проходили тесты с isExprCorrect, пришлось видоизменять этот метод
         if (isOperator(expr[i]))
         {
-        if (i == 0)
-        return false;
-        else if (i == expr.length() - 1)
-            return false;
-        else if (isNumber(expr[i-1]) == false && expr[i-1] != ')')
-            return false;
-        else if (isNumber(expr[i+1]) == false && expr[i+1] != '(')
-            return false; 
+            int prev = i - 1;
+            while (prev >= 0 && expr[prev] == ' ')
+                prev--;
+            int next = i + 1;
+            while (next < expr.length() && expr[next] == ' ')
+                next++;
+            if (i == 0 || prev < 0)
+                return false;
+            else if (i == expr.length() - 1 || next >= expr.length())
+                return false;
+            else if (isNumber(expr[prev]) == false && expr[prev] != ')')
+                return false;
+            else if (isNumber(expr[next]) == false && expr[next] != '(')
+                return false; 
         } 
     }
     return true;
@@ -164,11 +174,14 @@ bool Calc::isExprCorrect()
 
 void Calc::countRes()
 {
-    std::cout << "DEBUG: Starting countRes()\n";
     stack<double> numbers;
     stack<char> operators;
     for (int i = 0; i < expr.length(); ++i )
     {
+        if (expr[i] == ' ')
+        {
+            continue;
+        }
         if (isNumber(expr[i]) == true)
         {
             double num = expr[i] - '0';
@@ -208,11 +221,9 @@ void Calc::countRes()
             getToPlace(numbers, operators);
         }
     res = numbers.getElement();
-    std::cout << "DEBUG: res = " << res << "\n";
 }
 
 double Calc::displayRes()
 {
-    std::cout << "DEBUG: displayRes() called, returning " << res << "\n";
     return res;
 }

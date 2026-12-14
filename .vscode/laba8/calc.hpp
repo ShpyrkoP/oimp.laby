@@ -21,11 +21,14 @@ class Calc
     void getToPlace(stack<double>& numbers, stack<char>& operators);
     public:
     Calc()
-    {};
+    {
+        expr = "";
+        res = 0.0;
+    };
     Calc(const std::string& str)
     {
         expr = str;
-        res = 0; 
+        res = 0.0; 
     }
     void getExpr();
     bool isExprCorrect();

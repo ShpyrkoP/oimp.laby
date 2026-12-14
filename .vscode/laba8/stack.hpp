@@ -33,7 +33,7 @@ stack<T>& operator>> (T& left);     //переменная не констант
 stack<T>& operator= (const stack<T>& right);   //присваивание одного стека другому
 bool operator< (const stack<T>& right);
 bool operator> (const stack<T>& right);
-bool operator== (const stack<T>& right);
+bool operator== (const stack<T>& right) const;
 T& operator[] (int index);
 bool ifCapAlright();
 void arrCopy(const stack<T>& arrCpy);
@@ -155,7 +155,7 @@ bool stack<T>::operator> (const stack<T>& right)
     }
 }
 template<typename T>
-bool stack<T>::operator== (const stack<T>& right)
+bool stack<T>::operator== (const stack<T>& right) const
 {
     if (size == right.size)
     {

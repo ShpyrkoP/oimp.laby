@@ -5,9 +5,7 @@
 #include "calc.hpp"
 #include "tests.hpp"
 
-//флажок всех успешно пройденных тестов
 bool allTestsArePassed = true;
-
 //тесты для стека
 
 void ifCapAlright_IsTrue_WhenSizeIsLessThanCapacity()
@@ -65,7 +63,7 @@ void capacityChange_WorksRight_WhenItIncreasesCapacityBy1point5()
 }
 void capacityChange_WorksRight_WhenCapacityIncreasedBy1point5TurnsMaximumAndBecomesMaximum()
 {
-    int oldCap = maxCapacity*2/3;
+    int oldCap = (maxCapacity/3)*2;
     int size = 0;
     stack<int> st1(size, oldCap);
     st1.capacityChange();
@@ -156,7 +154,7 @@ void stackNotDef_CreatesStackWithParameters_WhenItsCalled()
     int s = st1.getSize();
     int c = st1.getCapacity();
     bool el = st1.isEmpty();
-    if (s != size || c != capacity || el != true)
+    if (s != size || c != capacity || el != false)
     {
         std::cout << "FAILED TEST: stackNotDef_CreatesStackWithParameters_WhenItsCalled, constructor stack(size, capacity) is issued\n";
         allTestsArePassed = false;
@@ -244,7 +242,7 @@ void operatorSquareBrackets_ReturnsIndexsElement_WhenItsCalled()
 {
     stack<int> st1;
     st1 << 10 << 20 << 30;
-    if (st1[0] != 10 && st1[1] != 20 && st1[2] != 30)
+    if (st1[0] != 10 || st1[1] != 20 || st1[2] != 30)
     {
         std::cout << "FAILED TEST: operatorSquareBrackets_ReturnsIndexsElement_WhenItsCalled, operator [] is invalid\n";
         allTestsArePassed = false;
@@ -265,21 +263,61 @@ void calcDefault_Works_WhenItsCalled()
 void calcWithArgs_Works_WhenItsCalled()
 {
     Calc c1("(2+1)/3");
+    c1.countRes();
     if (c1.isExprCorrect() == false || c1.displayRes() == 0.0)
     {
-        std::cout << "FAILED TEST: calcDefault_Works_WhenItsCalled, default constructor is invalid\n";
+        std::cout << "FAILED TEST: calcWithArgs_Works_WhenItsCalled, constructor with arguments is invalid\n";
         allTestsArePassed = false;
     }
 }
-void getExpr_AsksForExpression_WhenItsCalled()
+//для getExpr вряд ли можно написать что-то тестирующее
+void isExprCorrect_IsTrue_WhenTheInputExpressionIsCorrect()
 {
-    Calc c1("(2+1)/3");
-    if (c1.isExprCorrect() == true || c1.displayRes() == 0.0)
+    Calc c("(2 + 2)/2");
+    if (c.isExprCorrect() != true)
     {
-        std::cout << "FAILED TEST: calcDefault_Works_WhenItsCalled, default constructor is invalid\n";
+        std::cout << "FAILED TEST: isExprCorrect_IsTrue_WhenTheInputExpressionIsCorrect, expression correctness checking is invalid\n";
         allTestsArePassed = false;
     }
 }
-void isExprCorrect_IsTrue_WhenTheInputExpressionIsCorrect();
-void countRes_CountsTheExpression_WhenItsCalled();
-void displayRes_ReturnsResult_WhenItsCalled();
+void isExprCorrect_IsFalse_WhenTheInputExpressionIsIncorrect()
+{
+    Calc c("(2 ++ 2)/2");
+    if (c.isExprCorrect() != false)
+    {
+        std::cout << "FAILED TEST: isExprCorrect_IsFalse_WhenTheInputExpressionIsIncorrect, expression correctness checking is invalid\n";
+        allTestsArePassed = false;
+    }
+}
+void countRes_CountsTheExpression_WhenItsCalled()
+{
+    Calc c("2 + 2");
+    c.countRes();
+    double res = c.displayRes();
+    if (res != 4.0)
+    {
+        std::cout << "FAILED TEST: countRes_CountsTheExpression_WhenItsCalled, counting is invalid\n";
+        allTestsArePassed = false;
+    }
+}
+void displayRes_ReturnsResult_WhenItsCalled()
+{
+    Calc c("2 + 2");
+    c.countRes();
+    if (c.displayRes() != 4.0)
+    {
+        std::cout << "FAILED TEST: displayRes_ReturnsResult_WhenItsCalled, display method is invalid\n";
+        allTestsArePassed = false;
+    }
+}
+
+void TestsPassed()
+{
+    if (allTestsArePassed == true)
+    {
+        std::cout << "Hooray! All tests are passed.";
+    } else
+    {
+        std::cout << "Some tests are failed. Check the functions once more\n";
+    }
+}
