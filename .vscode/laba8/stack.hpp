@@ -18,6 +18,12 @@ stack ()
     size = 0;
     arrPtr = new T [capacity];
 }
+stack(int& s, int& cap)
+{
+    size = s;
+    capacity = cap;
+    arrPtr = new T [capacity];
+}
 ~stack()
 {
     delete [] arrPtr;
@@ -35,6 +41,7 @@ void capacityChange();
 bool doesIndexExist(int& index);
 bool isEmpty ();
 int getSize();
+int getCapacity();
 T getElement();
 };
 
@@ -182,6 +189,12 @@ template<typename T>
 int stack<T>::getSize()
 {
     return size;
+}
+
+template<typename T>
+int stack<T>::getCapacity()
+{
+    return capacity;
 }
 
 template<typename T>

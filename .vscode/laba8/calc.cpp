@@ -49,7 +49,8 @@ double Calc::OneCount(double left, double right, char c)
     if (c == '/' && right == 0 )
     {
         std::cout << "You can't divide by 0!!!";
-    };
+        return 0;
+    }
     switch(c)
     {
         case '+':
@@ -66,15 +67,8 @@ double Calc::OneCount(double left, double right, char c)
         break;
         default:
         std::cout << "This operation doesn't exist!!!";
+        return 0;
     }
-}
-void Calc::getExpr()
-{
-    std::cout << "Enter the expression: ";
-    std::getline(std::cin, expr);
-}
-bool Calc::isExprCorrect()
-{
 }
 void Calc::getToPlace(stack<double>& numbers, stack<char>& operators)
 {
@@ -85,8 +79,92 @@ void Calc::getToPlace(stack<double>& numbers, stack<char>& operators)
     double result = OneCount(left, right, op);
     numbers << result;
 }
+void Calc::getExpr()
+{
+    std::cout << "Enter the expression: ";
+    std::getline(std::cin, expr);
+}
+
+//Проверка правильности введённого выражения
+
+bool Calc::isBracketCorrect()
+{
+    //проверка на наличие обеих скобок
+    stack<char> brackets;
+    for (int i = 0; i < expr.length(); ++i)
+    {
+        if (expr[i] == '(')
+        {
+            brackets << expr[i];
+        } else if (expr[i] == ')')
+        {
+            if(brackets.isEmpty())
+            {
+                std::cout << "There is no open bracket in the expression.\n";
+                return false;
+            } 
+            char br;
+            brackets >> br;
+        }
+    }
+    if (brackets.isEmpty() == false)
+    {
+        std::cout << "There is a mistake with an amount of brackets.";
+        return false;
+    }
+    return true;
+}
+
+bool Calc::isSymbolCorrect()
+{
+    //проверка на символы
+    for (int i = 0; i < expr.length(); ++i)
+    {
+        if (isNumber(expr[i]) == false && isOperator(expr[i]) == false && isBracket(expr[i]) == false && expr[i] != ' ')
+        {
+            std::cout << "Chceck the input symbols\n";
+            return false;
+        }
+    }
+    return true;
+}
+bool Calc::isOperatorsAmountCorrect()
+{
+    for (int i = 0; i < expr.length(); ++i)
+    {
+        if (isOperator(expr[i]))
+        {
+        if (i == 0)
+        return false;
+        else if (i == expr.length() - 1)
+            return false;
+        else if (isNumber(expr[i-1]) == false && expr[i-1] != ')')
+            return false;
+        else if (isNumber(expr[i+1]) == false && expr[i+1] != '(')
+            return false; 
+        } 
+    }
+    return true;
+}
+bool Calc::isExprCorrect()
+{
+    if (expr.length() == 0)
+    {
+        std::cout << "Expression is empty.\n";
+        return false;
+    }
+    if (isSymbolCorrect() == false)
+    return false;
+    if(isBracketCorrect() == false)
+    return false;
+    if (isOperatorsAmountCorrect() == false)
+    return false;
+    return true;
+}
+
 void Calc::countRes()
 {
+    std::cout << "DEBUG: Starting countRes()\n";
     stack<double> numbers;
     stack<char> operators;
     for (int i = 0; i < expr.length(); ++i )
@@ -102,11 +180,11 @@ void Calc::countRes()
             numbers << num;
         } else if (isBracket(expr[i]))
         {
-            if (operators.isEmpty() != true && expr[i] == '(')
+            if (expr[i] == '(')
             {
                 operators << expr[i]; 
             } else {
-                while (operators.getElement() != '(')
+                while (operators.isEmpty() != true && operators.getElement() != '(')
                 {
                     getToPlace(numbers, operators);
                 }
@@ -129,9 +207,12 @@ void Calc::countRes()
         {
             getToPlace(numbers, operators);
         }
-        res = numbers.getElement();
+    res = numbers.getElement();
+    std::cout << "DEBUG: res = " << res << "\n";
 }
+
 double Calc::displayRes()
 {
+    std::cout << "DEBUG: displayRes() called, returning " << res << "\n";
     return res;
 }

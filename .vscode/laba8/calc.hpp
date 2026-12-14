@@ -13,6 +13,9 @@ class Calc
     bool isNumber(char c);
     bool isOperator(char c);
     bool isBracket(char c);
+    bool isBracketCorrect();
+    bool isSymbolCorrect();
+    bool isOperatorsAmountCorrect();
     int OperatorPriority(char c);
     double OneCount(double left, double right, char c);
     void getToPlace(stack<double>& numbers, stack<char>& operators);
